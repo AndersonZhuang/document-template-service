@@ -1,0 +1,90 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: document-template-service
+  
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+      enabled: true
+
+  jackson:
+    default-property-inclusion: NON_NULL
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+
+  # 移除Knife4j自动配置排除
+  # autoconfigure:
+  #   exclude:
+  #     - com.github.xiaoymin.knife4j.spring.configuration.Knife4jAutoConfiguration
+
+# Knife4j配置 - 启用接口文档
+knife4j:
+  enable: true
+  setting:
+    language: zh-CN
+    enable-swagger-models: true
+    enable-document-manage: true
+    swagger-model-name: 实体类列表
+    enable-home-custom: true
+    enable-search: true
+    enable-footer: false
+    enable-footer-custom: true
+    enable-dynamic-parameter: false
+    enable-debug: true
+    enable-open-api: false
+    enable-group: true
+  basic:
+    enable: false
+
+logging:
+  level:
+    diit.service.document_template_service: INFO
+    org.springframework: WARN
+    com.github.xiaoymin.knife4j: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# 自定义配置
+template:
+  # 模板文件存储路径（可选）
+  storage-path: /tmp/templates
+  # 支持的文件格式
+  supported-formats:
+    - docx
+    - doc
+  # 最大处理时间（秒）
+  max-processing-time: 30
+
+# 文件输出配置
+file-output:
+  # 输出根目录（相对于jar包位置或绝对路径）
+  base-directory: ./output
+  # Word文件输出目录（相对于base-directory）
+  word-directory: word
+  # PDF文件输出目录（相对于base-directory）
+  pdf-directory: pdf
+  # 临时文件目录（相对于base-directory）
+  temp-directory: temp
+  # 是否自动创建目录
+  auto-create-directories: true
+  # 文件名时间戳格式
+  timestamp-format: yyyyMMdd_HHmmss
+  # 是否保留临时文件（用于调试）
+  keep-temp-files: false
+
+# Office配置
+office:
+  # 是否启用COM接口
+  enable-com: true
+  # 是否启用documents4j
+  enable-documents4j: true
+  # Word可执行文件路径（可选，自动检测）
+  word-executable-path: ""
+  # COM接口超时时间（秒）
+  com-timeout: 30
